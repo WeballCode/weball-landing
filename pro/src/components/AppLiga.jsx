@@ -1,4 +1,4 @@
-import { clubes } from '../tareas.js'
+import { equiposDe } from '../marcas.js'
 import { EscudoLiga } from './Marca.jsx'
 
 // La app de la liga en el celular, copiada de la app real, con el nombre, el logo y el color de cada liga (marca blanca).
@@ -7,8 +7,8 @@ import { EscudoLiga } from './Marca.jsx'
 
 const fondo = (c) => `linear-gradient(180deg, ${c}, color-mix(in srgb, ${c} 45%, #021a28))`
 
-function Escudo({ id, size = 22 }) {
-  return <img src={`./clubes/${clubes[id].escudo}.png`} alt="" className="shrink-0 object-contain" style={{ width: size, height: size }} />
+function Escudo({ e, size = 22 }) {
+  return <img src={e.escudo} alt="" className="shrink-0 object-contain" style={{ width: size, height: size }} />
 }
 
 function Icono({ d, className = 'h-5 w-5' }) {
@@ -61,10 +61,11 @@ function Ingreso({ marca }) {
 }
 
 // ---------- Inicio (home) ----------
-const historias = ['moron', 'kimberley', 'villaluro', 'pacifico', 'allboys']
 
 function Inicio({ marca }) {
   const c = marca.color
+  const E = equiposDe(marca)
+  const [yo, rival] = E
   return (
     <div className="flex flex-col bg-[#f3f5f9] text-[#1f2433]" style={{ minHeight: 780 }}>
       {/* Barra de arriba con la marca */}
@@ -92,12 +93,12 @@ function Inicio({ marca }) {
           </span>
           Tu historia
         </div>
-        {historias.map((id) => (
-          <div key={id} className="flex w-[62px] shrink-0 flex-col items-center gap-1.5">
+        {E.slice(0, 5).map((e) => (
+          <div key={e.nombre} className="flex w-[62px] shrink-0 flex-col items-center gap-1.5">
             <span className="grid h-[58px] w-[58px] place-items-center rounded-full bg-white p-[3px] ring-2" style={{ '--tw-ring-color': c }}>
-              <Escudo id={id} size={42} />
+              <Escudo e={e} size={42} />
             </span>
-            <span className="w-full truncate text-center">{clubes[id].nombre}</span>
+            <span className="w-full truncate text-center">{e.nombre}</span>
           </div>
         ))}
       </div>
@@ -111,19 +112,19 @@ function Inicio({ marca }) {
         <div className="flex items-start gap-2.5">
           <EscudoLiga marca={marca} blanco className={marca.logoBlanco ? 'h-8 w-10' : 'h-8 w-8'} />
           <div className="flex-1">
-            <p className="text-[14px] font-bold">Liga de Honor A</p>
-            <p className="text-[11px] text-white/75">Torneo Apertura · Fecha 7</p>
+            <p className="text-[14px] font-bold">{marca.torneo || 'Liga de Honor A'}</p>
+            <p className="text-[11px] text-white/75">{marca.fase || 'Torneo Apertura · Fecha 7'}</p>
           </div>
           <span className="rounded-full bg-[#1e7b34] px-2.5 py-1 text-[11px] font-semibold">Finalizado</span>
         </div>
         <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center text-center">
-          <span className="flex flex-col items-center gap-1.5 text-[11px]"><span className="rounded-full bg-white p-1"><Escudo id="villaluro" size={44} /></span>Amigos de Villa Luro</span>
+          <span className="flex flex-col items-center gap-1.5 text-[11px]"><span className="rounded-full bg-white p-1"><Escudo e={rival} size={44} /></span>{rival.nombre}</span>
           <span>
             <span className="block text-[11px] text-white/75">Sáb 4 Oct</span>
             <span className="block text-[30px] font-bold">1 - 2</span>
-            <span className="block text-[11px] text-white/75">Primera Masculino</span>
+            <span className="block text-[11px] text-white/75">{marca.categorias?.[0] || 'Primera Masculino'}</span>
           </span>
-          <span className="flex flex-col items-center gap-1.5 text-[11px] font-bold"><span className="rounded-full bg-white p-1"><Escudo id="moron" size={44} /></span>Deportivo Morón</span>
+          <span className="flex flex-col items-center gap-1.5 text-[11px] font-bold"><span className="rounded-full bg-white p-1"><Escudo e={yo} size={44} /></span>{yo.nombre}</span>
         </div>
         <span className="mt-4 block rounded-xl border border-white/30 bg-white/10 py-2.5 text-center text-[14px] font-semibold">☰ Ver resumen</span>
       </div>
@@ -133,19 +134,19 @@ function Inicio({ marca }) {
         <div className="flex items-center justify-between">
           <div>
             <b className="text-[15px]">Cara a cara</b>
-            <p className="text-[11px] text-[#8a90a2]">Análisis vs Amigos de Villa Luro</p>
+            <p className="text-[11px] text-[#8a90a2]">Análisis vs {rival.nombre}</p>
           </div>
-          <span className="flex items-center gap-1.5 text-[11px] text-[#8a90a2]"><Escudo id="villaluro" size={24} />vs<Escudo id="moron" size={24} /></span>
+          <span className="flex items-center gap-1.5 text-[11px] text-[#8a90a2]"><Escudo e={rival} size={24} />vs<Escudo e={yo} size={24} /></span>
         </div>
         <div className="mt-3 border-t border-[#e9ebf2] pt-3">
           <b className="text-[15px]">Historial</b>
           <p className="text-[11px] text-[#8a90a2]">5 partidos</p>
           <div className="mt-2 grid grid-cols-[30px_1fr_1fr_1fr_30px] items-center text-center">
-            <Escudo id="villaluro" size={26} />
+            <Escudo e={rival} size={26} />
             {[['1', 'Victorias'], ['1', 'Empates'], ['3', 'Victorias']].map(([n, l], i) => (
               <span key={i}><b className="block text-[20px]">{n}</b><span className="text-[11px] text-[#8a90a2]">{l}</span></span>
             ))}
-            <Escudo id="moron" size={26} />
+            <Escudo e={yo} size={26} />
           </div>
         </div>
         <div className="mt-3 border-t border-[#e9ebf2] pt-3">
@@ -154,8 +155,8 @@ function Inicio({ marca }) {
           <div className="mt-2 flex items-center gap-3 rounded-xl border border-[#e9ebf2] p-3 text-[13px]">
             <span className="w-14 text-center text-[11px] text-[#8a90a2]">Sáb 18/10<br />20:00</span>
             <span className="flex flex-1 flex-col gap-1.5">
-              <span className="flex items-center gap-2"><Escudo id="villaluro" size={18} /><span className="flex-1">Amigos de Villa Luro</span>1</span>
-              <span className="flex items-center gap-2 font-bold"><Escudo id="moron" size={18} /><span className="flex-1">Deportivo Morón</span>3</span>
+              <span className="flex items-center gap-2"><Escudo e={rival} size={18} /><span className="flex-1">{rival.nombre}</span>1</span>
+              <span className="flex items-center gap-2 font-bold"><Escudo e={yo} size={18} /><span className="flex-1">{yo.nombre}</span>3</span>
             </span>
           </div>
         </div>
@@ -188,6 +189,7 @@ const secciones = [
 ]
 
 function Menu({ marca }) {
+  const yo = equiposDe(marca)[0]
   return (
     <div className="flex flex-col px-5 text-white" style={{ minHeight: 780, background: fondo(marca.color) }}>
       <Estado />
@@ -199,7 +201,7 @@ function Menu({ marca }) {
         <span className="grid h-12 w-12 place-items-center rounded-full bg-[#f1c9a5] text-[15px] font-bold text-[#7a4a2a]">TG</span>
         <span className="flex-1">
           <b className="block text-[15px]">Tomás González</b>
-          <span className="text-[12px] text-white/75">Jugador · Deportivo Morón</span>
+          <span className="text-[12px] text-white/75">Jugador · {yo.nombre}</span>
         </span>
         <span className="text-white/70">›</span>
       </div>
@@ -211,7 +213,7 @@ function Menu({ marca }) {
               {nombre === 'liga' ? (
                 <><EscudoLiga marca={marca} blanco className="h-5 w-5" />{marca.nombre}</>
               ) : nombre === 'club' ? (
-                <><Escudo id="moron" size={20} />Deportivo Morón<span className="ml-auto text-white/60">›</span></>
+                <><Escudo e={yo} size={20} />{yo.nombre}<span className="ml-auto text-white/60">›</span></>
               ) : (
                 <><Icono d={d} />{nombre}<span className="ml-auto text-white/60">›</span></>
               )}

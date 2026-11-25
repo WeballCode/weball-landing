@@ -1,4 +1,5 @@
-import { clubes, fecha1 } from '../tareas.js'
+import { fecha1 } from '../tareas.js'
+import { equiposDe } from '../marcas.js'
 import { EscudoLiga } from './Marca.jsx'
 
 // El inicio del sistema de la liga, copiado del panel real: la liga en números, las alertas y los partidos del día.
@@ -37,14 +38,15 @@ const alertas = [
 
 const categorias = ['Primera Masculino', 'Tercera Masculino', 'Cuarta Masculino', 'Quinta Masculino', 'Sexta Masculino', 'Séptima Masculino', 'Octava Masculino', 'Promocionales', 'Primera Femenino']
 
-function Escudo({ id }) {
-  return <img src={`./clubes/${clubes[id].escudo}.png`} alt="" className="h-[18px] w-[18px] shrink-0 object-contain" />
+function Escudo({ e }) {
+  return <img src={e.escudo} alt="" className="h-[18px] w-[18px] shrink-0 object-contain" />
 }
 
 export default function PanelInicio({ marca }) {
   const c = marca.color
   // Los partidos del día: los cruces de la fecha, uno por categoría
-  const partidos = categorias.map((cat, i) => ({ ...fecha1[i % fecha1.length], cat }))
+  const E = equiposDe(marca)
+  const partidos = (marca.categorias || categorias).map((cat, i) => ({ ...fecha1[i % fecha1.length], a: E[(2 * i) % E.length], b: E[(2 * i + 1) % E.length], cat }))
 
   return (
     <div className="flex bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif]" style={{ height: 800, color: TINTA }}>
@@ -146,11 +148,11 @@ export default function PanelInicio({ marca }) {
                   <span className="mt-1 block text-[11px]" style={{ color: GRIS }}>20/03 · {m.hora}</span>
                 </span>
                 <span className="flex flex-col gap-1 font-semibold transition-colors duration-700" style={{ color: c }}>
-                  <span className="flex items-center gap-2"><Escudo id={m.a} />{clubes[m.a].nombre}</span>
-                  <span className="flex items-center gap-2"><Escudo id={m.b} />{clubes[m.b].nombre}</span>
+                  <span className="flex items-center gap-2"><Escudo e={m.a} />{m.a.nombre}</span>
+                  <span className="flex items-center gap-2"><Escudo e={m.b} />{m.b.nombre}</span>
                 </span>
                 <span className="flex flex-col gap-1 font-bold"><span>{m.ga}</span><span>{m.gb}</span></span>
-                <span><b>Apertura</b> · {m.cat}</span>
+                <span><b>{marca.torneo || 'Apertura'}</b> · {m.cat}</span>
                 <span className="transition-colors duration-700" style={{ color: c }}>{m.cancha}</span>
               </div>
             ))}
