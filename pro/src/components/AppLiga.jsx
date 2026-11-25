@@ -118,13 +118,13 @@ function Inicio({ marca }) {
           <span className="rounded-full bg-[#1e7b34] px-2.5 py-1 text-[11px] font-semibold">Finalizado</span>
         </div>
         <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center text-center">
-          <span className="flex flex-col items-center gap-1.5 text-[11px]"><span className="rounded-full bg-white p-1"><Escudo e={rival} size={44} /></span>{rival.nombre}</span>
+          <span className="flex flex-col items-center gap-1.5 text-[11px]"><Escudo e={rival} size={44} />{rival.nombre}</span>
           <span>
             <span className="block text-[11px] text-white/75">Sáb 4 Oct</span>
             <span className="block text-[30px] font-bold">1 - 2</span>
             <span className="block text-[11px] text-white/75">{marca.categorias?.[0] || 'Primera Masculino'}</span>
           </span>
-          <span className="flex flex-col items-center gap-1.5 text-[11px] font-bold"><span className="rounded-full bg-white p-1"><Escudo e={yo} size={44} /></span>{yo.nombre}</span>
+          <span className="flex flex-col items-center gap-1.5 text-[11px] font-bold"><Escudo e={yo} size={44} />{yo.nombre}</span>
         </div>
         <span className="mt-4 block rounded-xl border border-white/30 bg-white/10 py-2.5 text-center text-[14px] font-semibold">☰ Ver resumen</span>
       </div>
