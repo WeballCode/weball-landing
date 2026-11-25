@@ -49,8 +49,8 @@ export function Notebook({ children, className = '' }) {
 // Celular: marco redondeado con isla arriba
 export function Celular({ children, className = '' }) {
   return (
-    <div className={`rounded-[2.1rem] bg-[#032639] p-[3.2%] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.45)] ring-1 ring-white/10 ${className}`}>
-      <div className="relative overflow-hidden rounded-[1.7rem] bg-white">
+    <div className={`rounded-[1.9rem] bg-[#032639] p-[1.6%] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.45)] ring-1 ring-white/10 ${className}`}>
+      <div className="relative overflow-hidden rounded-[1.65rem] bg-white">
         <Escalado ancho={360}>{children}</Escalado>
       </div>
     </div>

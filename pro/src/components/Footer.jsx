@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="bg-fondo">
       <div className="mx-auto max-w-6xl px-5 py-8 text-xs leading-relaxed text-gris sm:px-6">
         <p className="border-b border-borde pb-4">
-          Las ligas de los ejemplos de marca blanca son inventadas. Los clubes del ejemplo juegan en ligas que usan Weball; los resultados y
+          FIFA, CONMEBOL y UEFA son marcas de sus respectivos dueños y se muestran sólo como ejemplo de cómo se ve el sistema con otra marca; no son clientes de Weball. Los clubes del ejemplo juegan en ligas que usan Weball; los resultados y
           horarios que se muestran son ilustrativos.
         </p>
         <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">

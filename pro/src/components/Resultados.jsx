@@ -32,7 +32,7 @@ function AppArbitro({ t }) {
   const goles = (e) => vistos.filter((x) => x.tipo === 'gol' && x.equipo === e).length
   const enviado = t >= ENVIO
   return (
-    <div className="flex flex-col bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif] text-[#1f2433]" style={{ height: 720 }}>
+    <div className="flex flex-col bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif] text-[#1f2433]" style={{ height: 780 }}>
       <div className="bg-[#1b74b8] px-5 pt-12 pb-5 text-white">
         <p className="text-[12px] opacity-80">Planilla del partido · Primera</p>
         <div className="mt-4 flex items-center justify-between">

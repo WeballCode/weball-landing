@@ -14,7 +14,7 @@ function Ingreso({ marca }) {
   return (
     <div
       className="flex flex-col px-6 text-left font-[Inter,Roboto,Arial,sans-serif] text-white transition-[background] duration-700"
-      style={{ height: 720, background: `linear-gradient(180deg, ${c}, color-mix(in srgb, ${c} 45%, #021a28))` }}
+      style={{ height: 780, background: `linear-gradient(180deg, ${c}, color-mix(in srgb, ${c} 45%, #021a28))` }}
     >
       <div className="flex items-center justify-between pt-4 text-[14px] font-semibold">
         <span>9:41</span>
@@ -49,7 +49,7 @@ export default function AppLiga({ marca, vista = 'inicio' }) {
   const c = marca.color
   if (vista === 'ingreso') return <Ingreso marca={marca} />
   return (
-    <div className="flex flex-col bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif] text-[#1f2433]" style={{ height: 720 }}>
+    <div className="flex flex-col bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif] text-[#1f2433]" style={{ height: 780 }}>
       {/* Encabezado con la marca de la liga */}
       <div className="px-5 pt-12 pb-6 text-white transition-colors duration-700" style={{ background: c }}>
         <div className="flex items-center gap-3">

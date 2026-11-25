@@ -85,7 +85,7 @@ export default function PanelInicio({ marca }) {
                 <EscudoLiga marca={marca} className="h-12 w-12" />
                 <div>
                   <p className="text-[17px] font-bold">{marca.nombre}</p>
-                  <p className="text-[12px]" style={{ color: GRIS }}>Argentina</p>
+                  <p className="text-[12px]" style={{ color: GRIS }}>{marca.pais}</p>
                 </div>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3">

@@ -1,7 +1,13 @@
-// El logo de la liga (un escudo con su sigla) y el ícono de su app, con el color de cada marca.
-// Las ligas son de ejemplo (src/marcas.js): cuando haya una real, se puede usar su logo.
+// El logo de la liga y el ícono de su app, con el color de cada marca (src/marcas.js).
+// Si la marca tiene logo, va en un círculo blanco; si no, un escudo con su sigla.
 
 export function EscudoLiga({ marca, className = '', blanco = false }) {
+  if (marca.logo)
+    return (
+      <span className={`grid aspect-square shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-black/5 ${className}`} aria-hidden="true">
+        <img src={marca.logo} alt="" className={marca.ajuste === 'cover' ? 'h-full w-full object-cover' : 'h-[84%] w-[84%] object-contain'} />
+      </span>
+    )
   return (
     <svg viewBox="0 0 40 44" className={className} aria-hidden="true">
       <path d="M20 2l16 5v12c0 11-7.2 18.6-16 23C11.2 37.6 4 30 4 19V7z" fill={blanco ? '#fff' : marca.color} className="transition-[fill] duration-700" />

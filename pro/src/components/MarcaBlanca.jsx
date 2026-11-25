@@ -26,7 +26,7 @@ export default function MarcaBlanca() {
 
       {/* La misma app con tres marcas distintas */}
       <Reveal delay={150} className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-3 sm:gap-8">
-        {marcas.slice(1).map((m, i) => (
+        {marcas.slice(0, 3).map((m, i) => (
           <div key={m.nombre} className={i === 1 ? '' : 'translate-y-6 sm:translate-y-10'}>
             <Celular>
               <AppLiga marca={m} vista={['ingreso', 'credencial', 'inicio'][i]} />
