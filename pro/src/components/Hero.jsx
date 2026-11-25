@@ -52,7 +52,7 @@ export default function Hero() {
               <AppLiga marca={marca} vista="ingreso" />
             </Celular>
             {/* Ícono de la app, como en la pantalla del celular */}
-            <IconoApp marca={marca} className="absolute bottom-[-14%] left-[2%] w-[15%] sm:bottom-[-7%] sm:left-[-3%] sm:w-[9%]" />
+            <IconoApp marca={marca} className="absolute right-[28%] bottom-[-14%] w-[13%] sm:right-[24%] sm:bottom-[-8%] sm:w-[8.5%]" />
           </div>
           {/* Las marcas de ejemplo: se puede tocar una para verla */}
           <SelectorMarcas actual={m} elegir={setM} className="mt-12 sm:mt-16" />
