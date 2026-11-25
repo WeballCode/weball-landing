@@ -1,6 +1,7 @@
 import AppLiga from './AppLiga.jsx'
 import { Celular } from './Dispositivos.jsx'
-import { Reveal } from './motion.jsx'
+import { Reveal, useInView } from './motion.jsx'
+import { SelectorMarcas, useMarcaQueCambia } from './Marca.jsx'
 import { marcas } from '../marcas.js'
 import { Lead, Section, Title } from './ui.jsx'
 
@@ -16,6 +17,8 @@ const puntos = [
 ]
 
 export default function MarcaBlanca() {
+  const [ref, inView] = useInView({ threshold: 0.3 })
+  const [m, setM] = useMarcaQueCambia(inView)
   return (
     <Section id="marca-blanca" tone="fondo">
       <Reveal as="p" className="texto-ia mx-auto w-fit text-sm font-bold tracking-[0.2em] uppercase">
@@ -24,15 +27,18 @@ export default function MarcaBlanca() {
       <Title className="mt-3">Tu liga, con tu marca.</Title>
       <Lead>Jugadores, clubes y árbitros usan el sistema de tu liga. Weball trabaja por detrás.</Lead>
 
-      {/* La misma app con tres marcas distintas */}
-      <Reveal delay={150} className="mx-auto mt-14 grid max-w-3xl grid-cols-3 gap-3 sm:gap-8">
-        {marcas.slice(0, 3).map((m, i) => (
-          <div key={m.nombre} className={i === 1 ? '' : 'translate-y-6 sm:translate-y-10'}>
-            <Celular>
-              <AppLiga marca={m} vista={['ingreso', 'inicio', 'menu'][i]} />
-            </Celular>
-          </div>
-        ))}
+      {/* Tres pantallas de la app (ingreso, inicio y menú) con la marca elegida */}
+      <Reveal delay={150} className="mx-auto mt-14 max-w-3xl">
+        <div ref={ref} className="grid grid-cols-3 gap-3 sm:gap-8">
+          {['ingreso', 'inicio', 'menu'].map((vista, i) => (
+            <div key={vista} className={i === 1 ? '' : 'translate-y-6 sm:translate-y-10'}>
+              <Celular>
+                <AppLiga marca={marcas[m]} vista={vista} />
+              </Celular>
+            </div>
+          ))}
+        </div>
+        <SelectorMarcas actual={m} elegir={setM} className="mt-14 sm:mt-16" />
       </Reveal>
 
       <div className="mx-auto mt-20 grid max-w-5xl gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">

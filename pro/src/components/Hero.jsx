@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
 import PanelInicio from './PanelInicio.jsx'
-import { IconoApp } from './Marca.jsx'
+import { IconoApp, SelectorMarcas, useMarcaQueCambia } from './Marca.jsx'
 import AppLiga from './AppLiga.jsx'
 import { Celular, Notebook } from './Dispositivos.jsx'
-import { prefersReducedMotion, Reveal, useInView } from './motion.jsx'
+import { Reveal, useInView } from './motion.jsx'
 import { abrirAgenda, agendaLink, contactoLink } from '../links.js'
 import { marcas } from '../marcas.js'
 import { Boton } from './ui.jsx'
@@ -11,17 +10,10 @@ import { Boton } from './ui.jsx'
 // Portada de WeballPro: el sistema de las grandes ligas, con la marca de cada liga.
 // La notebook muestra el inicio del sistema, el celular el ingreso a la app y al lado está el ícono de la app.
 // Cada unos segundos cambia la marca (nombre y color): es el mismo sistema con la marca de cada uno.
-const CADA = 4500
 
 export default function Hero() {
   const [ref, inView] = useInView({ threshold: 0.2 })
-  const quieto = prefersReducedMotion()
-  const [m, setM] = useState(0)
-  useEffect(() => {
-    if (!inView || quieto) return
-    const id = setTimeout(() => setM((x) => (x + 1) % marcas.length), CADA)
-    return () => clearTimeout(id)
-  }, [inView, quieto, m])
+  const [m, setM] = useMarcaQueCambia(inView)
 
   const marca = marcas[m]
 
@@ -62,21 +54,8 @@ export default function Hero() {
             {/* Ícono de la app, como en la pantalla del celular */}
             <IconoApp marca={marca} className="absolute bottom-[-14%] left-[2%] w-[15%] sm:bottom-[-7%] sm:left-[-3%] sm:w-[9%]" />
           </div>
-
           {/* Las marcas de ejemplo: se puede tocar una para verla */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-2 sm:mt-16">
-            {marcas.map((x, i) => (
-              <button
-                key={x.nombre}
-                type="button"
-                onClick={() => setM(i)}
-                className={`flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${i === m ? 'bg-marino text-blanco' : 'bg-fondo text-gris hover:text-tinta'}`}
-              >
-                <img src={x.logo} alt="" className="h-5 w-5 object-contain" />
-                {x.nombre}
-              </button>
-            ))}
-          </div>
+          <SelectorMarcas actual={m} elegir={setM} className="mt-12 sm:mt-16" />
           <p className="mt-3 text-sm text-gris">El mismo sistema, con la marca de cada liga.</p>
         </Reveal>
       </div>

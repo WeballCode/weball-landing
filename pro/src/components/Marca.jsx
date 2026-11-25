@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react'
+import { prefersReducedMotion } from './motion.jsx'
+import { marcas } from '../marcas.js'
+
 // El logo de la liga y el ícono de su app, con el color de cada marca (src/marcas.js).
 // Si la marca tiene logo, va entero (sobre una placa blanca cuando el fondo es de color); si no, un escudo con su sigla.
 
@@ -50,6 +54,36 @@ export function IconoApp({ marca, className = '' }) {
         </div>
       )}
       <span className="max-w-full truncate text-[12px] font-semibold text-tinta sm:text-[13px]">{marca.nombre}</span>
+    </div>
+  )
+}
+
+// La marca que se muestra va cambiando sola cada unos segundos mientras se ve (y se puede elegir tocando).
+export function useMarcaQueCambia(enPantalla, cada = 4500) {
+  const [m, setM] = useState(0)
+  useEffect(() => {
+    if (!enPantalla || prefersReducedMotion()) return
+    const id = setTimeout(() => setM((x) => (x + 1) % marcas.length), cada)
+    return () => clearTimeout(id)
+  }, [enPantalla, m, cada])
+  return [m, setM]
+}
+
+// Botones con el logo de cada marca para elegir cuál ver
+export function SelectorMarcas({ actual, elegir, className = '' }) {
+  return (
+    <div className={`flex flex-wrap items-center justify-center gap-2 ${className}`}>
+      {marcas.map((x, i) => (
+        <button
+          key={x.nombre}
+          type="button"
+          onClick={() => elegir(i)}
+          className={`flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${i === actual ? 'bg-marino text-blanco' : 'bg-white text-gris ring-1 ring-marino/10 hover:text-tinta'}`}
+        >
+          <img src={x.logo} alt="" className="h-5 w-5 object-contain" />
+          {x.nombre}
+        </button>
+      ))}
     </div>
   )
 }
