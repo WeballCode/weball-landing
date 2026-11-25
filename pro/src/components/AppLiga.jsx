@@ -53,9 +53,7 @@ export default function AppLiga({ marca, vista = 'inicio' }) {
       {/* Encabezado con la marca de la liga */}
       <div className="px-5 pt-12 pb-6 text-white transition-colors duration-700" style={{ background: c }}>
         <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white text-[15px] font-black transition-colors duration-700" style={{ color: c }}>
-            {marca.sigla}
-          </span>
+          <EscudoLiga marca={marca} blanco className="h-12 w-12" />
           <div className="min-w-0">
             <p className="truncate text-[18px] font-bold">{marca.nombre}</p>
             <p className="text-[12px] opacity-80">Temporada 2027</p>
@@ -78,7 +76,7 @@ export default function AppLiga({ marca, vista = 'inicio' }) {
           <div className="overflow-hidden rounded-2xl bg-white shadow-sm">
             <div className="flex items-center justify-between px-4 py-3 text-[12px] font-bold text-white transition-colors duration-700" style={{ background: c }}>
               <span>CREDENCIAL DIGITAL</span>
-              <span>{marca.sigla}</span>
+              <EscudoLiga marca={marca} blanco className="h-7 w-7" />
             </div>
             <div className="flex gap-4 p-4">
               <div className="h-24 w-20 shrink-0 rounded-lg bg-gradient-to-b from-[#dfe5ee] to-[#c3ccd9]" />

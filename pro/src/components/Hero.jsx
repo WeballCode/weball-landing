@@ -72,7 +72,7 @@ export default function Hero() {
                 onClick={() => setM(i)}
                 className={`flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition ${i === m ? 'bg-marino text-blanco' : 'bg-fondo text-gris hover:text-tinta'}`}
               >
-                <span className="h-3 w-3 rounded-full" style={{ background: x.color }} />
+                <img src={x.logo} alt="" className="h-5 w-5 object-contain" />
                 {x.nombre}
               </button>
             ))}

@@ -1,12 +1,15 @@
 // El logo de la liga y el ícono de su app, con el color de cada marca (src/marcas.js).
-// Si la marca tiene logo, va en un círculo blanco; si no, un escudo con su sigla.
+// Si la marca tiene logo, va entero (sobre una placa blanca cuando el fondo es de color); si no, un escudo con su sigla.
 
 export function EscudoLiga({ marca, className = '', blanco = false }) {
   if (marca.logo)
-    return (
-      <span className={`grid aspect-square shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-black/5 ${className}`} aria-hidden="true">
-        <img src={marca.logo} alt="" className={marca.ajuste === 'cover' ? 'h-full w-full object-cover' : 'h-[84%] w-[84%] object-contain'} />
+    return blanco ? (
+      // Sobre el color de la liga: el logo entero sobre una placa blanca
+      <span className={`flex aspect-square shrink-0 items-center justify-center rounded-[24%] bg-white shadow-sm ${className}`} aria-hidden="true">
+        <img src={marca.logo} alt="" className="h-[76%] w-[76%] object-contain" />
       </span>
+    ) : (
+      <img src={marca.logo} alt="" aria-hidden="true" className={`aspect-square shrink-0 object-contain ${className}`} />
     )
   return (
     <svg viewBox="0 0 40 44" className={className} aria-hidden="true">
@@ -22,12 +25,19 @@ export function EscudoLiga({ marca, className = '', blanco = false }) {
 export function IconoApp({ marca, className = '' }) {
   return (
     <div className={`flex flex-col items-center gap-2 ${className}`}>
-      <div
-        className="grid aspect-square w-full place-items-center rounded-[24%] shadow-[0_18px_36px_-14px_rgba(3,38,57,0.55)] ring-1 ring-black/5 transition-colors duration-700"
-        style={{ background: `linear-gradient(160deg, ${marca.color}, color-mix(in srgb, ${marca.color} 55%, #021a28))` }}
-      >
-        <EscudoLiga marca={marca} blanco className="w-[58%]" />
-      </div>
+      {marca.logo ? (
+        // Con logo: ícono blanco con el logo entero, como las apps reales
+        <div className="grid aspect-square w-full place-items-center rounded-[24%] bg-white shadow-[0_18px_36px_-14px_rgba(3,38,57,0.55)] ring-1 ring-black/5">
+          <img src={marca.logo} alt="" className="h-[72%] w-[72%] object-contain" />
+        </div>
+      ) : (
+        <div
+          className="grid aspect-square w-full place-items-center rounded-[24%] shadow-[0_18px_36px_-14px_rgba(3,38,57,0.55)] ring-1 ring-black/5 transition-colors duration-700"
+          style={{ background: `linear-gradient(160deg, ${marca.color}, color-mix(in srgb, ${marca.color} 55%, #021a28))` }}
+        >
+          <EscudoLiga marca={marca} blanco className="w-[58%]" />
+        </div>
+      )}
       <span className="max-w-full truncate text-[12px] font-semibold text-tinta sm:text-[13px]">{marca.nombre}</span>
     </div>
   )
