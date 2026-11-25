@@ -45,14 +45,14 @@ export default function Hero() {
         {/* La notebook con el panel y el celular con la app, los dos con la marca de la liga */}
         <Reveal delay={560} className="relative mx-auto mt-14 max-w-[52rem] sm:mt-16">
           <div ref={ref} className="relative">
-            <Notebook className="mr-[14%] ml-[5%] sm:mr-[17%] sm:ml-[6%]">
+            <Notebook className="mr-[24%] ml-[2%] sm:mr-[24%] sm:ml-[3%]">
               <PanelInicio marca={marca} />
             </Notebook>
-            <Celular className="absolute right-0 bottom-[-10%] w-[26%] sm:bottom-[-7%] sm:w-[22%]">
+            <Celular className="absolute right-[12%] bottom-[-10%] w-[26%] sm:right-[9%] sm:bottom-[-7%] sm:w-[22%]">
               <AppLiga marca={marca} vista="ingreso" />
             </Celular>
             {/* Ícono de la app, como en la pantalla del celular */}
-            <IconoApp marca={marca} className="absolute right-[28%] bottom-[-14%] w-[13%] sm:right-[24%] sm:bottom-[-8%] sm:w-[8.5%]" />
+            <IconoApp marca={marca} className="absolute right-0 bottom-[-14%] w-[11%] sm:bottom-[-8%] sm:w-[8%]" />
           </div>
           {/* Las marcas de ejemplo: se puede tocar una para verla */}
           <SelectorMarcas actual={m} elegir={setM} className="mt-12 sm:mt-16" />
