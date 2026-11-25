@@ -1,13 +1,53 @@
 import { clubes, fecha1 } from '../tareas.js'
+import { EscudoLiga } from './Marca.jsx'
 
 // La app de la liga en el celular, con su nombre y su color (marca blanca). Se dibuja a 360 px de ancho.
-// `vista`: 'inicio' (próximo partido y resultados) o 'credencial' (credencial digital del jugador).
+// `vista`: 'ingreso' (pantalla de ingreso), 'inicio' (próximo partido y resultados) o 'credencial' (credencial digital).
 function Escudo({ id, size = 22 }) {
   return <img src={`./clubes/${clubes[id].escudo}.png`} alt="" className="shrink-0 object-contain" style={{ width: size, height: size }} />
 }
 
+// Pantalla de ingreso de la app, copiada de la app real: fondo con el color de la liga, su logo, DNI y contraseña
+function Ingreso({ marca }) {
+  const c = marca.color
+  const campo = 'flex items-center rounded-xl border border-white/25 bg-white/10 px-4 py-3.5 text-[14px] text-white/60'
+  return (
+    <div
+      className="flex flex-col px-6 text-left font-[Inter,Roboto,Arial,sans-serif] text-white transition-[background] duration-700"
+      style={{ height: 720, background: `linear-gradient(180deg, ${c}, color-mix(in srgb, ${c} 45%, #021a28))` }}
+    >
+      <div className="flex items-center justify-between pt-4 text-[14px] font-semibold">
+        <span>9:41</span>
+        <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm bg-white/90" /><span className="h-3 w-6 rounded-[4px] border-2 border-white/90" /></span>
+      </div>
+      <div className="mt-16 flex flex-col items-center">
+        <EscudoLiga marca={marca} blanco className="h-20 w-20" />
+        <p className="mt-5 text-center text-[22px] font-bold">Ingresá a {marca.nombre}</p>
+      </div>
+      <p className="mt-10 text-[13px] font-semibold">Documento</p>
+      <div className={`${campo} mt-2 gap-3`}>
+        <span className="font-semibold text-white">DNI ⌄</span>
+        <span className="h-5 w-px bg-white/30" />
+        Número, sin puntos
+      </div>
+      <p className="mt-5 text-[13px] font-semibold">Contraseña</p>
+      <div className={`${campo} mt-2 justify-between`}>
+        Tu contraseña <span>👁</span>
+      </div>
+      <p className="mt-3 text-right text-[12px] font-semibold">¿Olvidaste tu contraseña?</p>
+      <span className="mt-8 rounded-xl bg-white py-3.5 text-center text-[15px] font-semibold transition-colors duration-700" style={{ color: c }}>
+        Ingresar
+      </span>
+      <p className="mt-5 text-center text-[13px] text-white/80">
+        ¿Primera vez? <b className="text-white">Registrate</b>
+      </p>
+    </div>
+  )
+}
+
 export default function AppLiga({ marca, vista = 'inicio' }) {
   const c = marca.color
+  if (vista === 'ingreso') return <Ingreso marca={marca} />
   return (
     <div className="flex flex-col bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif] text-[#1f2433]" style={{ height: 720 }}>
       {/* Encabezado con la marca de la liga */}

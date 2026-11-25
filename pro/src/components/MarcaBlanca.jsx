@@ -29,7 +29,7 @@ export default function MarcaBlanca() {
         {marcas.slice(1).map((m, i) => (
           <div key={m.nombre} className={i === 1 ? '' : 'translate-y-6 sm:translate-y-10'}>
             <Celular>
-              <AppLiga marca={m} vista={i === 1 ? 'credencial' : 'inicio'} />
+              <AppLiga marca={m} vista={['ingreso', 'credencial', 'inicio'][i]} />
             </Celular>
           </div>
         ))}

@@ -1,0 +1,28 @@
+// El logo de la liga (un escudo con su sigla) y el ícono de su app, con el color de cada marca.
+// Las ligas son de ejemplo (src/marcas.js): cuando haya una real, se puede usar su logo.
+
+export function EscudoLiga({ marca, className = '', blanco = false }) {
+  return (
+    <svg viewBox="0 0 40 44" className={className} aria-hidden="true">
+      <path d="M20 2l16 5v12c0 11-7.2 18.6-16 23C11.2 37.6 4 30 4 19V7z" fill={blanco ? '#fff' : marca.color} className="transition-[fill] duration-700" />
+      <text x="20" y="25" textAnchor="middle" fontSize="12" fontWeight="900" fontFamily="Inter, Arial, sans-serif" fill={blanco ? marca.color : '#fff'} className="transition-[fill] duration-700">
+        {marca.sigla}
+      </text>
+    </svg>
+  )
+}
+
+// Ícono de la app, como se ve en la pantalla del celular
+export function IconoApp({ marca, className = '' }) {
+  return (
+    <div className={`flex flex-col items-center gap-2 ${className}`}>
+      <div
+        className="grid aspect-square w-full place-items-center rounded-[24%] shadow-[0_18px_36px_-14px_rgba(3,38,57,0.55)] ring-1 ring-black/5 transition-colors duration-700"
+        style={{ background: `linear-gradient(160deg, ${marca.color}, color-mix(in srgb, ${marca.color} 55%, #021a28))` }}
+      >
+        <EscudoLiga marca={marca} blanco className="w-[58%]" />
+      </div>
+      <span className="max-w-full truncate text-[12px] font-semibold text-tinta sm:text-[13px]">{marca.nombre}</span>
+    </div>
+  )
+}
