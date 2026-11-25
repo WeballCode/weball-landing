@@ -53,7 +53,7 @@ export default function Hero() {
         {/* La notebook con el panel y el celular con la app, los dos con la marca de la liga */}
         <Reveal delay={560} className="relative mx-auto mt-14 max-w-[52rem] sm:mt-16">
           <div ref={ref} className="relative">
-            <Notebook className="mr-[14%] sm:mr-[17%]">
+            <Notebook className="mr-[14%] ml-[5%] sm:mr-[17%] sm:ml-[6%]">
               <PanelInicio marca={marca} />
             </Notebook>
             <Celular className="absolute right-0 bottom-[-10%] w-[26%] sm:bottom-[-7%] sm:w-[22%]">
