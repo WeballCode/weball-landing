@@ -27,3 +27,14 @@ marcas[0].equipos = [
 ]
 
 export const equiposDe = (marca) => marca.equipos || clubesEjemplo
+
+const club2 = (nombre, archivo) => ({ nombre, escudo: `./ejemplos/uefa/${archivo}` })
+marcas[2].torneo = 'Copa de Clubes'
+marcas[2].fase = 'Fase de liga · Fecha 3'
+marcas[2].equipos = [
+  club2('Real Madrid', 'real-madrid.webp'),
+  club2('Barcelona', 'barcelona.webp'),
+  club2('Arsenal', 'arsenal.webp'),
+  club2('Inter', 'inter.webp'),
+  club2('Milan', 'milan.webp'),
+]
