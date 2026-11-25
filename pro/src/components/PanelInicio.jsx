@@ -46,7 +46,12 @@ export default function PanelInicio({ marca }) {
   const c = marca.color
   // Los partidos del día: los cruces de la fecha, uno por categoría
   const E = equiposDe(marca)
-  const partidos = (marca.categorias || categorias).map((cat, i) => ({ ...fecha1[i % fecha1.length], a: E[(2 * i) % E.length], b: E[(2 * i + 1) % E.length], cat }))
+  // Todos los cruces posibles entre los equipos de la marca, uno por categoría
+  const cruces = E.flatMap((a, i) => E.slice(i + 1).map((b) => [a, b]))
+  const partidos = (marca.categorias || categorias).map((cat, i) => {
+    const [a, b] = cruces[i % cruces.length]
+    return { ...fecha1[i % fecha1.length], a, b, cat }
+  })
 
   return (
     <div className="flex bg-[#f3f5f9] text-left font-[Inter,Roboto,Arial,sans-serif]" style={{ height: 800, color: TINTA }}>

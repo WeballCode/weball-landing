@@ -38,3 +38,13 @@ marcas[2].equipos = [
   club2('Inter', 'inter.webp'),
   club2('Milan', 'milan.webp'),
 ]
+
+const club3 = (nombre, archivo) => ({ nombre, escudo: `./ejemplos/conmebol/${archivo}` })
+marcas[1].torneo = 'Copa Continental'
+marcas[1].fase = 'Fase de grupos · Fecha 4'
+marcas[1].equipos = [
+  club3('Boca Juniors', 'boca.webp'),
+  club3('Flamengo', 'flamengo.webp'),
+  club3('Peñarol', 'penarol.png'),
+  club3('Palmeiras', 'palmeiras.webp'),
+]
