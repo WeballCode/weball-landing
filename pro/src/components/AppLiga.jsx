@@ -21,7 +21,7 @@ function Ingreso({ marca }) {
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-4 rounded-sm bg-white/90" /><span className="h-3 w-6 rounded-[4px] border-2 border-white/90" /></span>
       </div>
       <div className="mt-16 flex flex-col items-center">
-        <EscudoLiga marca={marca} blanco className="h-20 w-20" />
+        <EscudoLiga marca={marca} blanco className={marca.logoBlanco ? "h-24 w-44" : "h-20 w-20"} />
         <p className="mt-5 text-center text-[22px] font-bold">Ingresá a {marca.nombre}</p>
       </div>
       <p className="mt-10 text-[13px] font-semibold">Documento</p>

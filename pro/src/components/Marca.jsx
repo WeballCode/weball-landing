@@ -2,6 +2,9 @@
 // Si la marca tiene logo, va entero (sobre una placa blanca cuando el fondo es de color); si no, un escudo con su sigla.
 
 export function EscudoLiga({ marca, className = '', blanco = false }) {
+  // Sobre el color de la liga, si hay versión blanca del logo, va sola (sin placa)
+  if (blanco && marca.logoBlanco)
+    return <img src={marca.logoBlanco} alt="" aria-hidden="true" className={`shrink-0 object-contain ${className}`} />
   if (marca.logo)
     return blanco ? (
       // Sobre el color de la liga: el logo entero sobre una placa blanca
@@ -25,7 +28,15 @@ export function EscudoLiga({ marca, className = '', blanco = false }) {
 export function IconoApp({ marca, className = '' }) {
   return (
     <div className={`flex flex-col items-center gap-2 ${className}`}>
-      {marca.logo ? (
+      {marca.logoBlanco ? (
+        // Con logo blanco: el color de la liga de fondo y el logo encima
+        <div
+          className="grid aspect-square w-full place-items-center rounded-[24%] shadow-[0_18px_36px_-14px_rgba(3,38,57,0.55)] ring-1 ring-black/5"
+          style={{ background: `linear-gradient(160deg, color-mix(in srgb, ${marca.color} 80%, #fff), ${marca.color} 55%, color-mix(in srgb, ${marca.color} 70%, #021a28))` }}
+        >
+          <img src={marca.logoBlanco} alt="" className="h-[62%] w-[70%] object-contain" />
+        </div>
+      ) : marca.logo ? (
         // Con logo: ícono blanco con el logo entero, como las apps reales
         <div className="grid aspect-square w-full place-items-center rounded-[24%] bg-white shadow-[0_18px_36px_-14px_rgba(3,38,57,0.55)] ring-1 ring-black/5">
           <img src={marca.logo} alt="" className="h-[72%] w-[72%] object-contain" />
