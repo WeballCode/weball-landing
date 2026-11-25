@@ -8,6 +8,7 @@ const links = [
   { href: '#resultados', label: 'Resultados' },
   { href: '#tribunal', label: 'Tribunal IA' },
   { href: '#ligas', label: 'Ligas' },
+  { href: '#precios', label: 'Precios' },
 ]
 
 // Barra fina, blanca translúcida, como un menú de sistema
