@@ -69,6 +69,11 @@ export default function Torneos() {
           </Reveal>
         ))}
       </div>
+      <Reveal className="mt-12 text-center">
+        <a href="./fixture.html" className="group inline-flex items-center gap-1 text-[1.05rem] font-medium hover:underline text-accion">
+          Ver cómo funciona <span aria-hidden="true" className="transition group-hover:translate-x-0.5">›</span>
+        </a>
+      </Reveal>
     </Section>
   )
 }

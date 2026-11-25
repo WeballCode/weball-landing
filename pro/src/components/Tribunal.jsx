@@ -121,6 +121,11 @@ export default function Tribunal() {
           </Reveal>
         ))}
       </div>
+      <Reveal className="mt-12 text-center">
+        <a href="./tribunal.html" className="group inline-flex items-center gap-1 text-[1.05rem] font-medium hover:underline text-celeste">
+          Ver cómo funciona <span aria-hidden="true" className="transition group-hover:translate-x-0.5">›</span>
+        </a>
+      </Reveal>
     </Section>
   )
 }

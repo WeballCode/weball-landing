@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { abrirAgenda, agendaLink } from '../links.js'
 
 const links = [
-  { href: '#marca-blanca', label: 'Marca blanca' },
-  { href: '#fichajes', label: 'Fichajes' },
-  { href: '#torneos', label: 'Torneos' },
-  { href: '#resultados', label: 'Resultados' },
-  { href: '#tribunal', label: 'Tribunal IA' },
-  { href: '#ligas', label: 'Ligas' },
-  { href: '#precios', label: 'Precios' },
+  { href: './#marca-blanca', label: 'Marca blanca' },
+  { href: './#fichajes', label: 'Fichajes' },
+  { href: './#torneos', label: 'Torneos' },
+  { href: './#resultados', label: 'Resultados' },
+  { href: './#tribunal', label: 'Tribunal IA' },
+  { href: './#ligas', label: 'Ligas' },
+  { href: './#precios', label: 'Precios' },
 ]
 
 // Barra fina, blanca translúcida, como un menú de sistema
@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-marino/10 bg-white/80 backdrop-blur-xl backdrop-saturate-150">
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-5 sm:px-6">
-        <a href="#inicio" aria-label="WeballPro, inicio" className="flex items-center gap-1.5"><span className="logo-marino block h-6 w-[52px]" /><span className="rounded-md bg-marino px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-blanco">PRO</span></a>
+        <a href="./" aria-label="WeballPro, inicio" className="flex items-center gap-1.5"><span className="logo-marino block h-6 w-[52px]" /><span className="rounded-md bg-marino px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-blanco">PRO</span></a>
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((l) => (

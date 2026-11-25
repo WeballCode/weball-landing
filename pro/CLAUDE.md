@@ -12,3 +12,10 @@ Las reglas generales (idioma, cómo publicar, diseño) están en el `CLAUDE.md` 
 - `src/tareas.js` — clubes y partidos de ejemplo que usan los mockups (`PanelVivo.jsx`, `AppLiga.jsx`).
 - Mismo diseño que la página principal (V3). Imágenes en `pro/public/`.
 - Se compila con `vite.pro.config.js` (en la raíz) hacia `dist/pro`; `npm run dev:pro` la levanta en local.
+- Páginas por proceso: `fichajes.html`, `fixture.html`, `programacion.html`, `planillas.html`, `arbitros.html`,
+  `resultados.html`, `tribunal.html`, `comunicacion.html`. Todas usan `src/proceso.jsx` y la plantilla
+  `src/components/ProcesoPage.jsx`; **los textos están en `src/procesos/<slug>.js`** (copiados de la V2).
+  Para sumar una página, agregala a `pages` en `vite.pro.config.js`.
+- Ligas con detalle (FUTSALA y filiales, BAFI, handball, Edmonton): `src/ligas.js` (de la V2). Las cifras generales
+  de la sección "Ligas" (`components/Ligas.jsx`) las puso el socio y no coinciden con las de la V2: revisarlas juntas.
+- Marcas de ejemplo (FIFA, CONMEBOL, UEFA) y sus equipos: `src/marcas.js`. Logos y escudos en `public/ejemplos/`.

@@ -1,6 +1,9 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import MarcaBlanca from './components/MarcaBlanca.jsx'
+import Problema from './components/Problema.jsx'
+import MasProcesos from './components/MasProcesos.jsx'
+import LigasDetalle from './components/LigasDetalle.jsx'
 import Fichajes from './components/Fichajes.jsx'
 import Torneos from './components/Torneos.jsx'
 import Resultados from './components/Resultados.jsx'
@@ -16,8 +19,9 @@ import WhatsAppButton from './components/WhatsAppButton.jsx'
 import AgendaModal from './components/AgendaModal.jsx'
 
 // WeballPro: el sistema de las grandes ligas, con la marca de cada liga (para federaciones). Se publica en /pro/.
-// Portada (panel + app con la marca que va cambiando) → marca blanca → fichajes a medida → torneos →
-// resultados vía app → Tribunal IA (la IA prepara, el tribunal decide) → contratá sólo lo que te falta → precios → cómo lo implementamos → ligas → preguntas → contacto.
+// Portada (panel + app con la marca que va cambiando) → marca blanca → el problema a escala → fichajes → torneos → resultados →
+// Tribunal IA → los otros 4 procesos → contratá sólo lo que te falta → precios → cómo lo implementamos → ligas → FUTSALA y las otras ligas →
+// preguntas → contacto. Cada proceso tiene además su página (<slug>.html, plantilla ProcesoPage.jsx).
 export default function App() {
   return (
     <>
@@ -25,14 +29,17 @@ export default function App() {
       <main>
         <Hero />
         <MarcaBlanca />
+        <Problema />
         <Fichajes />
         <Torneos />
         <Resultados />
         <Tribunal />
+        <MasProcesos />
         <Modular />
         <Precios />
         <Implementacion />
         <Ligas />
+        <LigasDetalle />
         <Faq />
         <Contacto />
       </main>
