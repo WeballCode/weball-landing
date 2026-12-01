@@ -7,7 +7,7 @@ import { abrirAgenda, agendaLink, contactoLink } from '../links.js'
 import { marcas } from '../marcas.js'
 import { Boton } from './ui.jsx'
 
-// Portada de WeballPro: el sistema de las grandes ligas, con la marca de cada liga.
+// Portada de WeballPro: el sistema para las grandes ligas, con la marca de cada liga.
 // La notebook muestra el inicio del sistema, el celular el ingreso a la app y al lado está el ícono de la app.
 // Cada unos segundos cambia la marca (nombre y color): es el mismo sistema con la marca de cada uno.
 
@@ -26,10 +26,10 @@ export default function Hero() {
 
         <h1 className="mx-auto mt-3 max-w-5xl text-[2.6rem] leading-[1.03] font-bold tracking-[-0.035em] text-balance sm:text-7xl lg:text-[5.2rem]">
           <Reveal as="span" delay={100} className="block">
-            El sistema de las grandes ligas.
+            El sistema para las grandes ligas,
           </Reveal>
           <Reveal as="span" delay={200} className="block pb-[0.08em]">
-            <span className="texto-ia">Con tu marca.</span>
+            <span className="texto-ia">con tu marca</span>
           </Reveal>
         </h1>
 

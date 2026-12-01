@@ -1,6 +1,6 @@
 # Weball — Landing WeballPro (carpeta `pro/`, ruta `/pro/`)
 
-Landing de **WeballPro, "el sistema de las grandes ligas. Con tu marca."**: el servicio de marca blanca para
+Landing de **WeballPro, "el sistema para las grandes ligas, con tu marca"**: el servicio de marca blanca para
 federaciones y ligas grandes (el que usa FUTSALA). Menos foco en la IA automática (a una liga grande le asusta):
 la IA aparece sólo en el Tribunal, y siempre con el tribunal decidiendo. Los textos salen de la V2 que armó Gui
 (`v2/src/procesos/*.js`, verificados en noviembre de 2026): no prometas funciones que no estén ahí.

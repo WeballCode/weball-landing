@@ -8,7 +8,7 @@ export default function Footer() {
         </p>
         <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <span className="logo-marino block h-5 w-[43px]" aria-label="Weball" role="img" />
-          <p>© {new Date().getFullYear()} Weball Inc. WeballPro, el sistema de las grandes ligas.</p>
+          <p>© {new Date().getFullYear()} Weball Inc. WeballPro, el sistema para las grandes ligas, con tu marca.</p>
         </div>
       </div>
     </footer>

@@ -18,7 +18,7 @@ import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
 import AgendaModal from './components/AgendaModal.jsx'
 
-// WeballPro: el sistema de las grandes ligas, con la marca de cada liga (para federaciones). Se publica en /pro/.
+// WeballPro: el sistema para las grandes ligas, con la marca de cada liga (para federaciones). Se publica en /pro/.
 // Portada (panel + app con la marca que va cambiando) → marca blanca → el problema a escala → fichajes → torneos → resultados →
 // Tribunal IA → los otros 4 procesos → contratá sólo lo que te falta → precios → cómo lo implementamos → ligas → FUTSALA y las otras ligas →
 // preguntas → contacto. Cada proceso tiene además su página (<slug>.html, plantilla ProcesoPage.jsx).
