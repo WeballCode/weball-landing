@@ -5,7 +5,7 @@ export default {
     'Los clubes proponen día, hora y sede de cada cruce dentro de las reglas de la liga. El rival acepta, la liga aprueba lo que hace falta y todos reciben el aviso.',
   stats: [
     { value: '+11.000', label: 'Programaciones resueltas' },
-    { value: '+900', label: 'Partidos por semana' },
+    { value: '+1.500', label: 'Partidos por semana' },
   ],
   statsNote: 'Programaciones de FUTSALA y BAFI. Partidos de todas las ligas, de marzo a noviembre de 2026.',
 

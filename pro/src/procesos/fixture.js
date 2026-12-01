@@ -4,7 +4,7 @@ export default {
   promise:
     'Armá el fixture una vez y el sistema crea el partido de cada categoría. Liga, grupos, copa o fases encadenadas, con tablas que se calculan solas.',
   stats: [
-    { value: '+480', label: 'Torneos armados en Weball' },
+    { value: '+150', label: 'Torneos armados en Weball' },
     { value: '+28.000', label: 'Equipos por categoría' },
   ],
   statsNote: 'Ligas que usan Weball, noviembre de 2026.',
@@ -78,7 +78,7 @@ export default {
     title: 'Casi 20.000 equipos en un mismo sistema',
     text: 'FUTSALA arma en Weball todas sus competiciones de la temporada: divisiones, zonas, copas y categorías.',
     points: [
-      { title: '167 torneos', text: 'Divisiones, zonas y copas, cada una con sus fases y su tabla.' },
+      { title: 'Toda la temporada', text: 'Divisiones, zonas y copas, cada una con sus fases y su tabla.' },
       { title: '+19.000 equipos', text: 'Cada club con un equipo por categoría, todos dentro del mismo fixture.' },
       { title: '+76.000 partidos jugados', text: 'Con tablas por categoría y generales que se actualizan con cada resultado.' },
     ],

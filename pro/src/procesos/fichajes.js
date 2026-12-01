@@ -4,8 +4,8 @@ export default {
   promise:
     'Los clubes se inscriben con un link y cada jugador se ficha desde el celular con DNI y selfie. La liga revisa sólo lo dudoso y cada uno queda con su credencial digital.',
   stats: [
-    { value: '+67.000', label: 'Jugadores fichados' },
-    { value: '+49.000', label: 'Fichajes desde el celular' },
+    { value: '+40.000', label: 'Jugadores fichados' },
+    { value: '+500', label: 'Clubes' },
   ],
   statsNote: 'Ligas que usan Weball, noviembre de 2026.',
 
@@ -98,7 +98,7 @@ export default {
     title: '+35.000 fichajes desde el celular',
     text: 'En FUTSALA, los jugadores de más de 450 clubes se fichan desde el celular, con su identidad validada antes de llegar a la liga.',
     points: [
-      { title: '+46.000 jugadores', text: 'Fichados en FUTSALA, cada uno con su credencial digital.' },
+      { title: 'Credencial digital', text: 'Cada jugador fichado en FUTSALA tiene la suya, con el diseño de la liga.' },
       { title: '+450 clubes', text: 'Cada uno con sus delegados, que fichan y gestionan sólo su club.' },
       { title: 'Su sistema, conectado', text: 'Weball le envía las inscripciones de clubes y los usuarios al sistema propio de FUTSALA.' },
     ],

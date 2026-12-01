@@ -5,7 +5,7 @@ export default {
     'El resultado de cada partido llega desde la cancha y actualiza tablas, goleadores, sanciones, la app y la web, sin que nadie lo vuelva a tipear.',
   stats: [
     { value: '+90.000', label: 'Partidos jugados' },
-    { value: '+900', label: 'Partidos por semana' },
+    { value: '+1.500', label: 'Partidos por semana' },
   ],
   statsNote: 'Ligas que usan Weball. Por semana: de marzo a noviembre de 2026.',
 

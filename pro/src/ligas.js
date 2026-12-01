@@ -1,12 +1,14 @@
-// Las ligas que usan Weball y sus cifras. Fuente: datos de Weball al 11 de noviembre de 2026,
+// Las ligas que usan Weball y sus cifras. En WeballPro mandan las cifras generales del socio (components/Ligas.jsx):
+// no muestres cifras por liga que las contradigan (por ejemplo, más jugadores en una liga que en el total).
+// Fuente: datos de Weball al 11 de noviembre de 2026,
 // redondeados hacia abajo. Al actualizar, mantené el "+" y el punto de miles (ej: '+46.000').
 
 // Totales de las ligas clientes (sin demos ni pruebas)
 export const totales = [
-  { value: '+67.000', label: 'Jugadores fichados' },
-  { value: '+1.200', label: 'Clubes' },
+  { value: '+40.000', label: 'Jugadores fichados' },
+  { value: '+500', label: 'Clubes' },
   { value: '+90.000', label: 'Partidos jugados' },
-  { value: '+900', label: 'Partidos por semana' },
+  { value: '+1.500', label: 'Partidos por semana' },
 ]
 export const totalesNota = 'Ligas que usan Weball. Partidos por semana: promedio de marzo a noviembre de 2026.'
 
@@ -15,9 +17,9 @@ export const futsala = {
   sport: 'Futsal',
   text: 'Futsal en Buenos Aires y filiales en Argentina, Colombia, Uruguay y Chile. Cada filial trabaja con su propio sistema, su web y su zona horaria, bajo la misma organización.',
   stats: [
-    { value: '+46.000', label: 'Jugadores' },
+    { value: '4', label: 'Países' },
+    { value: '8', label: 'Filiales' },
     { value: '+450', label: 'Clubes' },
-    { value: '+76.000', label: 'Partidos jugados' },
     { value: '+35.000', label: 'Fichajes desde el celular' },
   ],
   // Filiales, de mayor a menor. `country` es el código del país; `web`, sólo si el dominio está activo.

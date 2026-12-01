@@ -4,7 +4,7 @@ import { futsala, otras } from '../ligas.js'
 import { Reveal } from './motion.jsx'
 import { Lead, Section, Title } from './ui.jsx'
 
-const banderas = { AR: '🇦🇷', CO: '🇨🇴', UY: '🇺🇾', CL: '🇨🇱', CA: '🇨🇦' }
+const paises = { AR: 'Argentina', CO: 'Colombia', UY: 'Uruguay', CL: 'Chile', CA: 'Canadá' }
 
 export default function LigasDetalle() {
   return (
@@ -34,12 +34,11 @@ export default function LigasDetalle() {
           <ul className="mt-3">
             {futsala.filiales.map((f) => (
               <li key={f.name} className="flex items-center gap-3 border-b border-borde py-2.5 text-[15px] last:border-0">
-                <span aria-hidden="true">{banderas[f.country]}</span>
                 <span className="flex-1">
                   <span className="font-semibold">{f.name}</span>
                   {f.web && <span className="ml-2 text-[13px] text-accion">{f.web}</span>}
                 </span>
-                <span className="text-[13px] text-gris tabular-nums">{f.players} jugadores</span>
+                <span className="text-[13px] text-gris">{paises[f.country]}</span>
               </li>
             ))}
           </ul>
@@ -66,7 +65,6 @@ export default function LigasDetalle() {
             <p className="text-[13px] font-semibold text-accion">{l.sport}</p>
             <h3 className="mt-1 text-2xl font-semibold tracking-tight">{l.name}</h3>
             <p className="mt-2 leading-relaxed text-gris">{l.text}</p>
-            <p className="mt-4 text-[14px] font-semibold">{l.stats.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(' · ')}</p>
             <ul className="mt-4 flex flex-col gap-2 border-t border-borde pt-4">
               {l.points.map((p) => (
                 <li key={p.title} className="text-[14px] leading-relaxed">

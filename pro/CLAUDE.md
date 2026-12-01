@@ -17,5 +17,6 @@ Las reglas generales (idioma, cómo publicar, diseño) están en el `CLAUDE.md` 
   `src/components/ProcesoPage.jsx`; **los textos están en `src/procesos/<slug>.js`** (copiados de la V2).
   Para sumar una página, agregala a `pages` en `vite.pro.config.js`.
 - Ligas con detalle (FUTSALA y filiales, BAFI, handball, Edmonton): `src/ligas.js` (de la V2). Las cifras generales
-  de la sección "Ligas" (`components/Ligas.jsx`) las puso el socio y no coinciden con las de la V2: revisarlas juntas.
+  de la sección "Ligas" (`components/Ligas.jsx`) las puso el socio y **mandan**: +40.000 jugadores, +3.500 entrenadores,
+  +400 árbitros, +500 clubes, +150 torneos y +1.500 partidos por semana. No muestres cifras (de la V2 o de una liga) que las contradigan.
 - Marcas de ejemplo (FIFA, CONMEBOL, UEFA) y sus equipos: `src/marcas.js`. Logos y escudos en `public/ejemplos/`.
