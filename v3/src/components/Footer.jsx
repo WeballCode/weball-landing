@@ -1,3 +1,5 @@
+import { proLink } from '../links.js'
+
 export default function Footer() {
   return (
     <footer className="bg-fondo">
@@ -8,7 +10,10 @@ export default function Footer() {
         </p>
         <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <span className="logo-marino block h-5 w-[43px]" aria-label="Weball" role="img" />
-          <p>© {new Date().getFullYear()} Weball Inc. Organizá tu liga con tu IA favorita.</p>
+          <p>
+            © {new Date().getFullYear()} Weball Inc. Organizá tu liga con tu IA favorita. ·{' '}
+            <a href={proLink} className="font-semibold text-accion hover:underline">WeballPro, para federaciones</a>
+          </p>
         </div>
       </div>
     </footer>

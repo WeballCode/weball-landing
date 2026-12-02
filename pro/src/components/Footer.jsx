@@ -7,8 +7,11 @@ export default function Footer() {
           horarios que se muestran son ilustrativos.
         </p>
         <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <span className="logo-marino block h-5 w-[43px]" aria-label="Weball" role="img" />
-          <p>© {new Date().getFullYear()} Weball Inc. WeballPro, el sistema para las grandes ligas, con tu marca.</p>
+          <a href="../" className="logo-marino block h-5 w-[43px]" aria-label="Weball, página principal" />
+          <p>
+            © {new Date().getFullYear()} Weball Inc. WeballPro, el sistema para las grandes ligas, con tu marca. ·{' '}
+            <a href="../" className="font-semibold text-accion hover:underline">Ir a Weball</a>
+          </p>
         </div>
       </div>
     </footer>

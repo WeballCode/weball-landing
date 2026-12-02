@@ -18,7 +18,11 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-marino/10 bg-white/80 backdrop-blur-xl backdrop-saturate-150">
       <nav className="mx-auto flex h-12 max-w-6xl items-center justify-between px-5 sm:px-6">
-        <a href="./" aria-label="WeballPro, inicio" className="flex items-center gap-1.5"><span className="logo-marino block h-6 w-[52px]" /><span className="rounded-md bg-marino px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-blanco">PRO</span></a>
+        <span className="flex items-center gap-1.5">
+          {/* El logo de Weball lleva a la página principal del sitio; la etiqueta PRO, al inicio de WeballPro */}
+          <a href="../" aria-label="Weball, página principal" className="logo-marino block h-6 w-[52px]" />
+          <a href="./" aria-label="WeballPro, inicio" className="rounded-md bg-marino px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-blanco">PRO</a>
+        </span>
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
@@ -54,6 +58,7 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
+          <a href="../" className="mt-4 block border-t border-marino/10 pt-5 text-[15px] font-medium text-accion">‹ Volver a Weball</a>
         </div>
       )}
     </header>

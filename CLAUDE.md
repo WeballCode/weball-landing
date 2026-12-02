@@ -83,3 +83,5 @@ si piden cambios en "la landing de IA", "la V3" o `/v3/`, trabajá sólo dentro 
 Landing de **WeballPro, "el sistema para las grandes ligas, con tu marca"** (marca blanca para federaciones, como
 FUTSALA). Se publica en **`/pro/`** (weball.me/pro/). Si piden cambios en "WeballPro", "la de federaciones" o `/pro/`,
 trabajá sólo dentro de `pro/` (ver `pro/CLAUDE.md`). `npm run dev:pro` la levanta en local.
+Es una página más del sitio: la principal (V3) la enlaza desde el menú, una sección (`v3/src/components/WeballPro.jsx`) y el pie;
+y WeballPro vuelve a la principal desde el logo de Weball, el menú del celular y el pie (`../`).

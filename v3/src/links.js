@@ -60,3 +60,6 @@ export function urlCalendly({ nombre, apellido, email, liga }) {
   if (liga) datos.set('a1', liga)
   return `${AGENDA_URL}?${datos}`
 }
+
+// WeballPro (carpeta pro/, publicada en /pro/). Desde la principal (raíz) es ./pro/; desde la copia en /v3/ es ../pro/.
+export const proLink = typeof location !== 'undefined' && location.pathname.includes('/v3/') ? '../pro/' : './pro/'

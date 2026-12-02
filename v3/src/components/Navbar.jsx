@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { abrirAgenda, agendaLink } from '../links.js'
+import { abrirAgenda, agendaLink, proLink } from '../links.js'
 
 const links = [
   { href: '#toda-tu-liga', label: 'Qué le pedís' },
@@ -8,6 +8,7 @@ const links = [
   { href: '#ligas', label: 'Ligas' },
   { href: '#comunidad', label: 'Comunidad' },
   { href: '#preguntas', label: 'Preguntas' },
+  { href: proLink, label: 'WeballPro' },
 ]
 
 // Barra fina, blanca translúcida, como un menú de sistema
